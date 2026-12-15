@@ -12,7 +12,7 @@ ESC/POS receipt printing for Rust that handles accented text, logos and QR codes
 ```rust
 use appforge_escpos::{Printer, Profile, Receipt};
 
-let mut printer = Printer::connect_tcp("192.168.1.50:9100", Profile::epson_tm_80())?;
+let mut printer = Printer::connect_tcp("192.0.2.50:9100", Profile::epson_tm_80())?;
 let receipt = Receipt::new(Profile::epson_tm_80()).title("Bistro Alpha").key_value("Espresso", "990 Ft").cut();
 printer.print(&receipt)?;
 ```
@@ -28,7 +28,7 @@ cargo add appforge-escpos --no-default-features     # zero-dependency core
 use appforge_escpos::{Column, Printer, Profile, Receipt, Symbology};
 
 let profile = Profile::epson_tm_80();
-let mut printer = Printer::connect_tcp("192.168.1.50:9100", profile.clone())?;
+let mut printer = Printer::connect_tcp("192.0.2.50:9100", profile.clone())?;
 
 let receipt = Receipt::new(profile)
     .image_file("logo.png")?                 // transparent PNG → white paper, dithered, 576 dots

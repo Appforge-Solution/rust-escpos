@@ -7,7 +7,7 @@
 //! ```no_run
 //! use appforge_escpos::{Printer, Profile, Receipt};
 //!
-//! let mut printer = Printer::connect_tcp("192.168.1.50:9100", Profile::epson_tm_80())?;
+//! let mut printer = Printer::connect_tcp("192.0.2.50:9100", Profile::epson_tm_80())?;
 //! let receipt = Receipt::new(Profile::epson_tm_80())
 //!     .title("Bistro Alpha")
 //!     .center("1054 Budapest, Example u. 1.")
