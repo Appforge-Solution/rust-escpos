@@ -1,0 +1,36 @@
+[package]
+name = "appforge-escpos"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+description = "Ergonomic ESC/POS receipt printing: automatic codepage switching for EU/Cyrillic/Greek/Turkish text, logos, QR codes, barcodes and a zero-dependency core"
+license = "MIT AND Unicode-3.0"
+readme = "README.md"
+repository = "https://github.com/Appforge-Solution/rust-escpos"
+homepage = "https://appforge.hu"
+documentation = "https://docs.rs/appforge-escpos"
+keywords = ["escpos", "thermal-printer", "receipt", "pos", "printer"]
+categories = ["hardware-support", "encoding", "multimedia::images"]
+include = ["src/**", "tests/**", "examples/**", "Cargo.toml", "README.md", "CHANGELOG.md", "LICENSE", "NOTICE", "SECURITY.md", "llms.txt", "skills/**"]
+
+[lib]
+name = "appforge_escpos"
+
+[features]
+default = ["image"]
+image = ["dep:image"]
+
+[dependencies]
+image = { version = "0.25", default-features = false, features = ["png", "jpeg"], optional = true }
+
+[package.metadata.docs.rs]
+all-features = true
+rustdoc-args = ["--cfg", "docsrs"]
+
+[lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+unexpected_cfgs = { level = "warn", check-cfg = ["cfg(docsrs)"] }
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
